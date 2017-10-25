@@ -5,6 +5,7 @@
 * doing this allows us to port the code to other GC based language easily
 * define destructor only when having compiling issue with undefined type (forward-declared only).  in this case, define destructor in cc file and use empty function body
 ### carefully design data structure with `ref_` type so they can never be accessed in multi-thread
+* the `ref_` type is based on boost:intrusive_ptr
 * `ref_` type is a smart pointer that's designed for performance but not thread safety
 * anything touching one `ref_` must run in same strand, unless:
   * when object is created in one strand/thread and send to other strand at once, the original strand completely forget about the instance
