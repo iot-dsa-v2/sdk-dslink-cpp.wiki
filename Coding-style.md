@@ -3,7 +3,7 @@
 ### use google style to format the code , already defined in `.clang-format` file
 ### use smart pointer, avoid doing things in destructor
 * doing this allows us to port the code to other GC based language easily
-* define destructor only when having compiling issue with undefined type (forward-declared only).  use empty function body
+* define destructor only when having compiling issue with undefined type (forward-declared only).  in this case, define destructor in cc file and use empty function body
 ### carefully design data structure with `ref_` type so they can never be accessed in multi-thread
 * `ref_` type is a smart pointer that's designed for performance but not thread safety
 * anything touching one `ref_` must run in same strand, unless:
