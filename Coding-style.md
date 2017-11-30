@@ -13,10 +13,13 @@
 
 ## NEVER DO THIS:
 * // pointer is lost after that function returned and cannot be deleted anymore
+
 StorageBucket& SimpleStorage::get_bucket(const std::string& name) {
   return *(new SimpleStorageBucket(_io_service));
 }
+
 //instead do this
+
 std::unique_ptr<StorageBucket> SimpleStorage::get_bucket(const std::string& name) {
   return std::unique_ptr<StorageBucket>(new SimpleStorageBucket(_io_service));
 
