@@ -28,6 +28,9 @@ std::unique_ptr<StorageBucket> SimpleStorage::get_bucket(const std::string& name
 ```
 virtual ~StorageBucket() = default;
 ```
+
+## BE CAREFUL
+### Cyclic reference: (if possible, avoid)
 * If a class has some properties that shares the same ref_ of the parent class, always create that class with "make_ref_". For example, Session has two properties called _ack_stream and _ping_stream which shares the parent Session object.
 ```
 auto s3 = make_ref_<Session>(config, "hello");
@@ -40,4 +43,5 @@ or
 ```
 Session* s2 = new Session(config, "hello");
 ```
-* Implement destroy_impl functions for the classes inherited from "EnableRef" and call destroy() for deleting these objects. Do not wait for destructor.
+* Do not trust the ref_ to free your object. It is not working if your object has cyclic reference. 
+For these type of objects, if you don't want to cause memleak, you should inherit DestroyableRef and implement destroy_impl to reset all the parent objects ref_. And you should not forget to call destroy function after you have done with this object. Don't let these objects go away.
