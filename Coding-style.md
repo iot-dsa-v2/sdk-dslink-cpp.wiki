@@ -45,3 +45,6 @@ Session* s2 = new Session(config, "hello");
 ```
 * Do not trust the ref_ to free your object. It is not working if your object has cyclic reference. 
 For these type of objects, if you don't want to cause memleak, you should inherit DestroyableRef and implement destroy_impl to reset all the parent objects ref_. And you should not forget to call destroy function after you have done with this object. Don't let these objects go away.
+
+## PREFER
+* Use lambda instead of bind
