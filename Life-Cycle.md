@@ -9,6 +9,10 @@
  - loads broker configs
  - loads dll/so modules
    - check each module for the component
+   - fill in the essential strand component that's not defined in modules
+      - logger
+      - authentication
+      - authorization
    - initialize the modules
    - check if any module want to register a responder node under `modules` node
  - load data from storage
