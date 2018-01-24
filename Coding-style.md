@@ -11,6 +11,9 @@
   * when object is created in one strand/thread and send to other strand at once, the original strand completely forget about the instance
   * in unit test, when knowing at a certain time all code are idle and nothing will read/write the `ref_`
 
+### don't use boost feature if it's already in std, for example, std::mutex
+### don't use boost::bind or std::bind, always use lambda
+
 ## NEVER DO THIS:
 * pointer is lost after that function returned and cannot be deleted anymore
 ```
@@ -45,6 +48,3 @@ Session* s2 = new Session(config, "hello");
 ```
 * Do not trust the ref_ to free your object. It is not working if your object has cyclic reference. 
 For these type of objects, if you don't want to cause memleak, you should inherit DestroyableRef and implement destroy_impl to reset all the parent objects ref_. And you should not forget to call destroy function after you have done with this object. Don't let these objects go away.
-
-## PREFER
-* Use lambda instead of bind
