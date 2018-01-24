@@ -6,12 +6,13 @@
 
 
 #### broker
+ - loads broker configs
  - loads dll/so modules
-   - permission module
-   - storage module
-   - etc
+   - check each module for the component
+   - initialize the modules
+   - check if any module want to register a responder node under `modules` node
  - load data from storage
-   - broker configs
    - node structure
    - qos queue data
  - open tcp port and start beast web server
+   -- check if any module want to register a end point in the web server
