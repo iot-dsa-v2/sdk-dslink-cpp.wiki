@@ -11,7 +11,8 @@
   * when object is created in one strand/thread and send to other strand at once, the original strand completely forget about the instance
   * in unit test, when knowing at a certain time all code are idle and nothing will read/write the `ref_`
 
-### don't use boost feature if it's already in std, for example, std::mutex
+### don't use boost feature if it's already in std
+for example, std::mutex
 ### don't use boost::bind or std::bind, always use lambda
 
 ## NEVER DO THIS:
